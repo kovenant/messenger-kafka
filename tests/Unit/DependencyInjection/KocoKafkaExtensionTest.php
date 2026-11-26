@@ -77,6 +77,7 @@ class KocoKafkaExtensionTest extends TestCase
             $definition = $container->getDefinition($factory);
             self::assertFalse($definition->isPublic());
             self::assertTrue($definition->hasTag('messenger.transport_factory'));
+            self::assertSame([['channel' => 'kafka']], $definition->getTag('monolog.logger'));
             $definition->setPublic(true);
         }
 

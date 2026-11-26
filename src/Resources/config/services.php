@@ -19,6 +19,7 @@ return static function (ContainerBuilder $container): void {
     $container->register(KafkaTransportFactory::class, KafkaTransportFactory::class)
         ->setPublic(false)
         ->addTag('messenger.transport_factory')
+        ->addTag('monolog.logger', ['channel' => 'kafka'])
         ->setArguments([
             new Reference(RdKafkaFactory::class),
             new Reference('logger', ContainerInterface::NULL_ON_INVALID_REFERENCE),
@@ -27,6 +28,7 @@ return static function (ContainerBuilder $container): void {
     $container->register(RestProxyTransportFactory::class, RestProxyTransportFactory::class)
         ->setPublic(false)
         ->addTag('messenger.transport_factory')
+        ->addTag('monolog.logger', ['channel' => 'kafka'])
         ->setArguments([
             new Reference('logger', ContainerInterface::NULL_ON_INVALID_REFERENCE),
             new Reference(ClientInterface::class, ContainerInterface::NULL_ON_INVALID_REFERENCE),

@@ -108,6 +108,21 @@ framework:
                         auto.offset.reset: 'earliest'
 ```
 
+## Logging
+With MonologBundle installed, the transport logs to the dedicated `kafka` channel,
+so its output can be routed or filtered separately from application logs:
+
+```yaml
+monolog:
+    handlers:
+        console:
+            type: console
+            channels: ["!kafka"]
+```
+
+Per-message events (message received, offset committed, message sent, partition EOF)
+are logged at `debug` level; partition assignment is logged at `info`.
+
 ## Serializer
 You will most likely want to implement your own Serializer.
 Please see: [https://symfony.com/doc/current/messenger.html#serializing-messages](https://symfony.com/doc/current/messenger.html#serializing-messages)

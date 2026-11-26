@@ -42,7 +42,7 @@ class KafkaReceiver implements ReceiverInterface
 
         switch ($message->err) {
             case RD_KAFKA_RESP_ERR_NO_ERROR:
-                $this->logger->info(\sprintf(
+                $this->logger->debug(\sprintf(
                     'Kafka: Message %s %s %s received ',
                     $message->topic_name,
                     $message->partition,
@@ -59,7 +59,7 @@ class KafkaReceiver implements ReceiverInterface
 
                 return [$envelope->with(new KafkaMessageStamp($message))];
             case RD_KAFKA_RESP_ERR__PARTITION_EOF:
-                $this->logger->info('Kafka: Partition EOF reached. Waiting for next message ...');
+                $this->logger->debug('Kafka: Partition EOF reached. Waiting for next message ...');
                 break;
             case RD_KAFKA_RESP_ERR__TIMED_OUT:
                 $this->logger->debug('Kafka: Consumer timeout.');
@@ -85,7 +85,7 @@ class KafkaReceiver implements ReceiverInterface
         if ($this->properties->isCommitAsync()) {
             $consumer->commitAsync($message);
 
-            $this->logger->info(\sprintf(
+            $this->logger->debug(\sprintf(
                 'Offset topic=%s partition=%s offset=%s to be committed asynchronously.',
                 $message->topic_name,
                 $message->partition,
@@ -94,7 +94,7 @@ class KafkaReceiver implements ReceiverInterface
         } else {
             $consumer->commit($message);
 
-            $this->logger->info(\sprintf(
+            $this->logger->debug(\sprintf(
                 'Offset topic=%s partition=%s offset=%s successfully committed.',
                 $message->topic_name,
                 $message->partition,
